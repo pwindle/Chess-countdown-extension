@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Time Speaker",
+  "version": "1.0",
+  "description": "Speaks out your remaining seconds on chess.com",
+  "permissions": ["storage"],
+"action": {
+  "default_popup": "popup.html",
+  "default_icon": {
+    "16": "icons/enabled-16.png",
+    "32": "icons/enabled-32.png",
+    "48": "icons/enabled-48.png",
+    "128": "icons/enabled-128.png"
+  }
+},
+"content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+		"audio/female_clean/*.mp3",
+		"audio/female_compressed/*.mp3"
+	  ],
+      "matches": ["https://www.chess.com/*"]
+    }
+  ],
+"background": {
+  "service_worker": "background.js"
+}
+}
+ 
